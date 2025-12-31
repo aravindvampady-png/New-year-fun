@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎉 New Year Fun 🎉</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      padding: 30px;
+    }
+    h1 {
+      margin-bottom: 10px;
+    }
+    .game {
+      margin: 30px auto;
+      max-width: 400px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px;
+      border-radius: 15px;
+    }
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      width: 80%;
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #ff9800;
+      color: #000;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ffc107;
+    }
+    .card {
+      display: none;
+      margin-top: 40px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  @keyframes firework {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.firework {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #fff, transparent);
+  border-radius: 50%;
+  animation: firework 1s ease-out infinite;
+}
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎆 New Year Mini Game 🎆</h1>
+    <p>Solve the puzzle to unlock your New Year greeting 🎁</p><div class="game">
+  <h2>🧩 Puzzle</h2>
+  <p>Guess the number (1 – 10)</p>
+  <input type="number" id="guess" />
+  <br />
+  <button onclick="checkGuess()">Submit</button>
+  <p id="result"></p>
+</div>
+
+<div class="card" id="card">
+  <audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+  <h2>🎊 Happy New Year 2026 🎊</h2>
+  <p>
+    Wishing you a year filled with happiness, success,
+    good health, and unforgettable memories ✨
+  </p>
+  <p>— From your friend 💙</p>
+</div>
+
+  </div>  <script>
+    const answer = Math.floor(Math.random() * 10) + 1;
+
+    function checkGuess() {
+      const guess = document.getElementById('guess').value;
+      const result = document.getElementById('result');
+
+      if (!guess) {
+        result.innerText = 'Enter a number first!';
+        return;
+      }
+
+      if (parseInt(guess) === answer) {
+        result.innerText = '🎉 Correct! You unlocked the greeting 🎉';
+        document.getElementById('card').style.display = 'block';
+        document.getElementById('music').play();
+        startFireworks();
+      } else {
+        result.innerText = '❌ Try again!';
+      }
+    }
+  function startFireworks() {
+      for (let i = 0; i < 15; i++) {
+        const fw = document.createElement('div');
+        fw.className = 'firework';
+        fw.style.left = Math.random() * window.innerWidth + 'px';
+        fw.style.top = Math.random() * window.innerHeight + 'px';
+        fw.style.background = `radial-gradient(circle, hsl(${Math.random()*360},100%,60%), transparent)`;
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1000);
+      }
+    }
+</script></body>
+</html>
